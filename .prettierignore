@@ -1,4 +1,11 @@
 .git/
 dist/
 node_modules/
+
+*.html
+*.css
+*.yml
+*.yaml
+
+.all-contributorsrc
 pnpm-lock.yaml
