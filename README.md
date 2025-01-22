@@ -1,6 +1,10 @@
+# KeeWeb Password Manager
+
+<!-- markdownlint-disable MD033 MD045 -->
+
 <div align="center">
-<h6>Password Manager</h6>
-<h1>KeeWeb Password Manager🔑</h1>
+<h1>Password Manager</h1>
+<h2>KeeWeb Password Manager🔑</h2>
 
 <br />
 
@@ -34,40 +38,41 @@ KeeWeb is a browser and desktop password manager which is capable of opening up 
 
 <br />
 
-- [About](#about)
-  - [Quick Links](#quick-links)
-- [Self-hosting](#self-hosting)
-  - [Docker](#docker)
-    - [Images](#images)
-    - [Docker Run](#docker-run)
-    - [Docker Compose](#docker-compose)
-    - [Traefik Integration](#traefik-integration)
-      - [Labels](#labels)
-      - [Dynamic.yml](#dynamicyml)
-      - [Static.yml](#staticyml)
-        - [Providers](#providers)
-        - [certificatesResolvers](#certificatesresolvers)
-        - [entryPoints (Normal)](#entrypoints-normal)
-        - [entryPoints (Cloudflare)](#entrypoints-cloudflare)
-    - [Authentik Integration](#authentik-integration)
-      - [Labels](#labels-1)
-      - [Dynamic.yml](#dynamicyml-1)
-  - [Env \& Volumes](#env--volumes)
-    - [Env Variables](#env-variables)
-    - [Volumes](#volumes)
-  - [Dropbox Support](#dropbox-support)
-- [Build From Source](#build-from-source)
-  - [Platform: Windows](#platform-windows)
-    - [Using Grunt](#using-grunt)
-    - [Using NPM](#using-npm)
-  - [Platform: Linux](#platform-linux)
-    - [Using Grunt](#using-grunt-1)
-    - [Using NPM](#using-npm-1)
-  - [Platform: MacOS](#platform-macos)
-    - [Using Grunt](#using-grunt-2)
-    - [Using NPM](#using-npm-2)
-- [Donations](#donations)
-- [Contributors ✨](#contributors-)
+- [KeeWeb Password Manager](#keeweb-password-manager)
+  - [About](#about)
+    - [Quick Links](#quick-links)
+  - [Self-hosting](#self-hosting)
+    - [Docker](#docker)
+      - [Images](#images)
+      - [Docker Run](#docker-run)
+      - [Docker Compose](#docker-compose)
+      - [Traefik Integration](#traefik-integration)
+        - [Labels](#labels)
+        - [Dynamic.yml](#dynamicyml)
+        - [Static.yml](#staticyml)
+          - [Providers](#providers)
+          - [certificatesResolvers](#certificatesresolvers)
+          - [entryPoints (Normal)](#entrypoints-normal)
+          - [entryPoints (Cloudflare)](#entrypoints-cloudflare)
+      - [Authentik Integration](#authentik-integration)
+        - [Labels](#labels-1)
+        - [Dynamic.yml](#dynamicyml-1)
+    - [Env \& Volumes](#env--volumes)
+      - [Env Variables](#env-variables)
+      - [Volumes](#volumes)
+    - [Dropbox Support](#dropbox-support)
+  - [Build From Source](#build-from-source)
+    - [Platform: Windows](#platform-windows)
+      - [Using Grunt](#using-grunt)
+      - [Using NPM](#using-npm)
+    - [Platform: Linux](#platform-linux)
+      - [Using Grunt](#using-grunt-1)
+      - [Using NPM](#using-npm-1)
+    - [Platform: MacOS](#platform-macos)
+      - [Using Grunt](#using-grunt-2)
+      - [Using NPM](#using-npm-2)
+  - [Donations](#donations)
+  - [Contributors ✨](#contributors-)
 
 <br />
 
@@ -95,17 +100,17 @@ Review some of our most important links below to learn more about KeeWeb and who
 
 <br />
 
-| Topic | Links | Description |
-| --- | --- | --- |
-| **Apps** | [Web](https://app.keeweb.info/), [Desktop](https://github.com/keeweb/keeweb/releases/latest) | Try out our application |
-| **Demos** | [Web](https://app.keeweb.info/), [Beta](https://beta.keeweb.info ) | Test our stable and beta releases of Keeweb |
-| **Services** | [Favicon Grabber](https://services.keeweb.info/favicon) | Services integrated within Keeweb |
-| **Branches** | [docker/alpine-base](https://github.com/keeweb/keeweb/tree/docker/alpine-base), [docker/keeweb](https://github.com/keeweb/keeweb/tree/docker/keeweb) | Important branches related to our project |
-| **Timeline** | [Release Notes](release-notes.md), [TODO](https://github.com/keeweb/keeweb/wiki/TODO) | See what we're planning |
-| **On one page** | [Features](https://keeweb.info/#features), [FAQ](https://github.com/keeweb/keeweb/wiki/FAQ) | Information about Keeweb development |
-| **Website** | [keeweb.info](https://keeweb.info) | Visit our official website |
-| **Social** | [kee_web](https://twitter.com/kee_web) | Check us out on our social media |
-| **Donate** | [OpenCollective](https://opencollective.com/keeweb#support), [GitHub](https://github.com/sponsors/antelle) | Help keep us going |
+| Topic           | Links                                                                                                                                                | Description                                 |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| **Apps**        | [Web](https://app.keeweb.info/), [Desktop](https://github.com/keeweb/keeweb/releases/latest)                                                         | Try out our application                     |
+| **Demos**       | [Web](https://app.keeweb.info/), [Beta](https://beta.keeweb.info)                                                                                    | Test our stable and beta releases of Keeweb |
+| **Services**    | [Favicon Grabber](https://services.keeweb.info/favicon)                                                                                              | Services integrated within Keeweb           |
+| **Branches**    | [docker/alpine-base](https://github.com/keeweb/keeweb/tree/docker/alpine-base), [docker/keeweb](https://github.com/keeweb/keeweb/tree/docker/keeweb) | Important branches related to our project   |
+| **Timeline**    | [Release Notes](release-notes.md), [TODO](https://github.com/keeweb/keeweb/wiki/TODO)                                                                | See what we're planning                     |
+| **On one page** | [Features](https://keeweb.info/#features), [FAQ](https://github.com/keeweb/keeweb/wiki/FAQ)                                                          | Information about Keeweb development        |
+| **Website**     | [keeweb.info](https://keeweb.info)                                                                                                                   | Visit our official website                  |
+| **Social**      | [kee_web](https://twitter.com/kee_web)                                                                                                               | Check us out on our social media            |
+| **Donate**      | [OpenCollective](https://opencollective.com/keeweb#support), [GitHub](https://github.com/sponsors/antelle)                                           | Help keep us going                          |
 
 <br />
 
@@ -133,18 +138,20 @@ If you wish to host Keeweb within a Docker container, we provide pre-built image
 <br />
 
 #### Images
+
 Use any of the following images in your `📄 docker-compose.yml` or `run` command:
 
 <br />
 
-| Service | Version | Image Link |
-| --- | --- | --- |
-| `Docker Hub` | [![Docker Version][dockerhub-version-ftb-img]][dockerhub-version-ftb-uri] | `🔖 keeweb/keeweb:latest` <br /> `🔖 keeweb/keeweb:1.19.0` <br /> `🔖 keeweb/keeweb:1.19.0-amd64` <br /> `🔖 keeweb/keeweb:1.19.0-arm64` <br /> `🔖 keeweb/keeweb:development` <br /> `🔖 keeweb/keeweb:development-amd64` <br /> `🔖 keeweb/keeweb:development-arm64` |
-| `Github` | [![Github Version][github-version-ftb-img]][github-version-ftb-uri] | `🔖 ghcr.io/keeweb/keeweb:latest` <br /> `🔖 ghcr.io/keeweb/keeweb:1.19.0` <br /> `🔖 ghcr.io/keeweb/keeweb:1.19.0-amd64` <br /> `🔖 ghcr.io/keeweb/keeweb:1.19.0-arm64` <br /> `🔖 ghcr.io/keeweb/keeweb:development` <br /> `🔖 ghcr.io/keeweb/keeweb:development-amd64` <br /> `🔖 ghcr.io/keeweb/keeweb:development-arm64` |
+| Service      | Version                                                                   | Image Link                                                                                                                                                                                                                                                                                                                     |
+| ------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Docker Hub` | [![Docker Version][dockerhub-version-ftb-img]][dockerhub-version-ftb-uri] | `🔖 keeweb/keeweb:latest` <br /> `🔖 keeweb/keeweb:1.19.0` <br /> `🔖 keeweb/keeweb:1.19.0-amd64` <br /> `🔖 keeweb/keeweb:1.19.0-arm64` <br /> `🔖 keeweb/keeweb:development` <br /> `🔖 keeweb/keeweb:development-amd64` <br /> `🔖 keeweb/keeweb:development-arm64`                                                         |
+| `Github`     | [![Github Version][github-version-ftb-img]][github-version-ftb-uri]       | `🔖 ghcr.io/keeweb/keeweb:latest` <br /> `🔖 ghcr.io/keeweb/keeweb:1.19.0` <br /> `🔖 ghcr.io/keeweb/keeweb:1.19.0-amd64` <br /> `🔖 ghcr.io/keeweb/keeweb:1.19.0-arm64` <br /> `🔖 ghcr.io/keeweb/keeweb:development` <br /> `🔖 ghcr.io/keeweb/keeweb:development-amd64` <br /> `🔖 ghcr.io/keeweb/keeweb:development-arm64` |
 
 <br />
 
 #### Docker Run
+
 If you wish to use `docker run`; use the following command:
 
 ```shell
@@ -154,14 +161,15 @@ docker run -d --restart=unless-stopped -p 443:443 --name keeweb -v ${PWD}/keeweb
 <br />
 
 #### Docker Compose
+
 For users wishing to use `docker compose`, create a new `docker-compose.yml` with the following:
 
 ```yml
 services:
     keeweb:
         container_name: keeweb
-        image: ghcr.io/keeweb/keeweb:latest       # Github image
-      # image: keeweb/keeweb:latest               # Dockerhub image
+        image: ghcr.io/keeweb/keeweb:latest # Github image
+        # image: keeweb/keeweb:latest               # Dockerhub image
         restart: unless-stopped
         volumes:
             - ./keeweb:/config
@@ -176,13 +184,14 @@ services:
 <br />
 
 #### Traefik Integration
+
 You can put this container behind Traefik if you want to use a reverse proxy and let Traefik handle the SSL certificate management.
 
 <br />
 
 > [!NOTE]
-> These steps are **optional**. 
-> 
+> These steps are **optional**.
+>
 > If you do not use Traefik, you can skip this section of steps. This is only for users who wish to put this container behind Traefik.
 >
 > If you do not wish to use Traefik, remember that if you make your Keeweb container public facing, you will need to utilize a service such as **[certbot/lets encrypt](https://phoenixnap.com/kb/letsencrypt-docker)** to generate SSL certificates.
@@ -213,8 +222,8 @@ To add Keeweb to Traefik, you will need to open your `docker-compose.yml` and ap
 services:
     keeweb:
         container_name: keeweb
-        image: ghcr.io/keeweb/keeweb:latest       # Github image
-      # image: keeweb/keeweb:latest               # Dockerhub image
+        image: ghcr.io/keeweb/keeweb:latest # Github image
+        # image: keeweb/keeweb:latest               # Dockerhub image
         restart: unless-stopped
         volumes:
             - ./keeweb:/config
@@ -223,28 +232,27 @@ services:
             - PGID=1000
             - TZ=Etc/UTC
         labels:
+            #   General
+            - traefik.enable=true
 
-          #   General
-          - traefik.enable=true
+            #   Router > http
+            - traefik.http.routers.keeweb-http.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+            - traefik.http.routers.keeweb-http.service=keeweb
+            - traefik.http.routers.keeweb-http.entrypoints=http
+            - traefik.http.routers.keeweb-http.middlewares=https-redirect@file
 
-          #   Router > http
-          - traefik.http.routers.keeweb-http.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-          - traefik.http.routers.keeweb-http.service=keeweb
-          - traefik.http.routers.keeweb-http.entrypoints=http
-          - traefik.http.routers.keeweb-http.middlewares=https-redirect@file
+            #   Router > https
+            - traefik.http.routers.keeweb-https.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+            - traefik.http.routers.keeweb-https.service=keeweb
+            - traefik.http.routers.keeweb-https.entrypoints=https
+            - traefik.http.routers.keeweb-https.tls=true
+            - traefik.http.routers.keeweb-https.tls.certresolver=cloudflare
+            - traefik.http.routers.keeweb-https.tls.domains[0].main=domain.lan
+            - traefik.http.routers.keeweb-https.tls.domains[0].sans=*.domain.lan
 
-          #   Router > https
-          - traefik.http.routers.keeweb-https.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-          - traefik.http.routers.keeweb-https.service=keeweb
-          - traefik.http.routers.keeweb-https.entrypoints=https
-          - traefik.http.routers.keeweb-https.tls=true
-          - traefik.http.routers.keeweb-https.tls.certresolver=cloudflare
-          - traefik.http.routers.keeweb-https.tls.domains[0].main=domain.lan
-          - traefik.http.routers.keeweb-https.tls.domains[0].sans=*.domain.lan
-
-          #   Load Balancer
-          - traefik.http.services.keeweb.loadbalancer.server.port=443
-          - traefik.http.services.keeweb.loadbalancer.server.scheme=https
+            #   Load Balancer
+            - traefik.http.services.keeweb.loadbalancer.server.port=443
+            - traefik.http.services.keeweb.loadbalancer.server.scheme=https
 ```
 
 <br />
@@ -263,7 +271,7 @@ http:
     middlewares:
         https-redirect:
             redirectScheme:
-                scheme: "https"
+                scheme: 'https'
                 permanent: true
 
     routers:
@@ -283,20 +291,21 @@ http:
             tls:
                 certResolver: cloudflare
                 domains:
-                    - main: "domain.lan"
+                    - main: 'domain.lan'
                       sans:
-                          - "*.domain.lan"
+                          - '*.domain.lan'
 
     services:
         keeweb:
             loadBalancer:
                 servers:
-                    - url: "https://keeweb:443"
+                    - url: 'https://keeweb:443'
 ```
 
 <br />
 
 ##### Static.yml
+
 These entries will go in your Traefik `static.yml` file. Any changes made to this file requires that you restart Traefik afterward.
 
 <br />
@@ -317,12 +326,12 @@ Ensure you add the following new section to your `static.yml`:
 ```yml
 providers:
     docker:
-        endpoint: "unix:///var/run/docker.sock"
+        endpoint: 'unix:///var/run/docker.sock'
         exposedByDefault: false
         network: traefik
         watch: true
     file:
-        filename: "/etc/traefik/dynamic.yml"
+        filename: '/etc/traefik/dynamic.yml'
         watch: true
 ```
 
@@ -335,15 +344,15 @@ The code above is what enables the use of a **[dynamic file](#dynamicyml)** inst
 After you add the above, open your Traefik's `docker-compose.yml` file and mount a new volume so that Traefik knows where your new dynamic file is:
 
 ```yml
-    traefik:
-        container_name: traefik
-        image: traefik:latest
-        restart: unless-stopped
-        volumes:
-            - /var/run/docker.sock:/var/run/docker.sock:ro
-            - /etc/localtime:/etc/localtime:ro
-            - ./config/traefik.yml:/etc/traefik/traefik.yml:ro
-            - ./config/dynamic.yml:/etc/traefik/dynamic.yml:ro
+traefik:
+    container_name: traefik
+    image: traefik:latest
+    restart: unless-stopped
+    volumes:
+        - /var/run/docker.sock:/var/run/docker.sock:ro
+        - /etc/localtime:/etc/localtime:ro
+        - ./config/traefik.yml:/etc/traefik/traefik.yml:ro
+        - ./config/dynamic.yml:/etc/traefik/dynamic.yml:ro
 ```
 
 <br />
@@ -371,7 +380,7 @@ After you have completed this, proceed to the section **[certificatesResolvers](
 
 Open your Traefik `static.yml` file. We need to define the `certResolver` that we added above either in your dynamic file, or label. To define the `certResolver`, we will be adding a new section labeled `certificatesResolvers`. We are going to use Cloudflare in this example, you can use whatever from the list at:
 
-- https://doc.traefik.io/traefik/https/acme/#providers
+- <https://doc.traefik.io/traefik/https/acme/#providers>
 
 <br />
 
@@ -387,8 +396,8 @@ certificatesResolvers:
                 provider: cloudflare
                 delayBeforeCheck: 15
                 resolvers:
-                    - "1.1.1.1:53"
-                    - "1.0.0.1:53"
+                    - '1.1.1.1:53'
+                    - '1.0.0.1:53'
                 disablePropagationCheck: true
 ```
 
@@ -414,13 +423,14 @@ CF_API_KEY=Your-Cloudflare-API-Key
 
 <br />
 
-Save the `.env` file and exit. For these environment variables to be detected by Traefik, you must give your Traefik container a restart. Until you restart Traefik, it will not be able to generate your new SSL certificates. 
+Save the `.env` file and exit. For these environment variables to be detected by Traefik, you must give your Traefik container a restart. Until you restart Traefik, it will not be able to generate your new SSL certificates.
 
 You can wait and restart in a moment after you finish editing the `static.yml` file, as there are more items to add below.
 
 <br />
 
 ###### entryPoints (Normal)
+
 Finally, inside the Traefik `static.yml`, we need to make sure we have our `entryPoints` configured. Add the following to the Traefik `static.yml` file only if you **DON'T** have entry points set yet:
 
 ```yml
@@ -449,59 +459,61 @@ entryPoints:
 <br />
 
 ###### entryPoints (Cloudflare)
+
 If your website is behind Cloudflare's proxy service, you need to modify your `entryPoints` above so that you can automatically allow Cloudflare's IP addresses through. This means your entry points will look a bit different.
 
 <br />
 
 In the example below, we will add `forwardedHeaders` -> `trustedIPs` and add all of Cloudflare's IPs to the list which are available here:
-- https://cloudflare.com/ips/
+
+- <https://cloudflare.com/ips/>
 
 ```yml
+http:
+    address: :80
+    forwardedHeaders:
+        trustedIPs: &trustedIps
+            - 103.21.244.0/22
+            - 103.22.200.0/22
+            - 103.31.4.0/22
+            - 104.16.0.0/13
+            - 104.24.0.0/14
+            - 108.162.192.0/18
+            - 131.0.72.0/22
+            - 141.101.64.0/18
+            - 162.158.0.0/15
+            - 172.64.0.0/13
+            - 173.245.48.0/20
+            - 188.114.96.0/20
+            - 190.93.240.0/20
+            - 197.234.240.0/22
+            - 198.41.128.0/17
+            - 2400:cb00::/32
+            - 2606:4700::/32
+            - 2803:f800::/32
+            - 2405:b500::/32
+            - 2405:8100::/32
+            - 2a06:98c0::/29
+            - 2c0f:f248::/32
     http:
-        address: :80
-        forwardedHeaders:
-            trustedIPs: &trustedIps
-                - 103.21.244.0/22
-                - 103.22.200.0/22
-                - 103.31.4.0/22
-                - 104.16.0.0/13
-                - 104.24.0.0/14
-                - 108.162.192.0/18
-                - 131.0.72.0/22
-                - 141.101.64.0/18
-                - 162.158.0.0/15
-                - 172.64.0.0/13
-                - 173.245.48.0/20
-                - 188.114.96.0/20
-                - 190.93.240.0/20
-                - 197.234.240.0/22
-                - 198.41.128.0/17
-                - 2400:cb00::/32
-                - 2606:4700::/32
-                - 2803:f800::/32
-                - 2405:b500::/32
-                - 2405:8100::/32
-                - 2a06:98c0::/29
-                - 2c0f:f248::/32
-        http:
-            redirections:
-                entryPoint:
-                    to: https
-                    scheme: https
+        redirections:
+            entryPoint:
+                to: https
+                scheme: https
 
-    https:
-        address: :443
-        http3: {}
-        forwardedHeaders:
-            trustedIPs: *trustedIps
-        http:
-            tls:
-                options: default
-                certResolver: cloudflare
-                domains:
-                    - main: domain.lan
-                      sans:
-                          - '*.domain.lan'
+https:
+    address: :443
+    http3: {}
+    forwardedHeaders:
+        trustedIPs: *trustedIps
+    http:
+        tls:
+            options: default
+            certResolver: cloudflare
+            domains:
+                - main: domain.lan
+                  sans:
+                      - '*.domain.lan'
 ```
 
 <br />
@@ -537,6 +549,7 @@ For the **provider**, select `Proxy Provider`.
 <br />
 
 Add the following provider values:
+
 - **Name**: `Keeweb ForwardAuth`
 - **Authentication Flow**: `default-source-authentication (Welcome to authentik!)`
 - **Authorization Flow**: `default-provider-authorization-implicit-consent (Authorize Application)`
@@ -544,6 +557,7 @@ Add the following provider values:
 <br />
 
 Select **Forward Auth (single application)**:
+
 - **External Host**: `https://keeweb.domain.lan`
 
 <br />
@@ -563,6 +577,7 @@ Once finished, click **Create**. Then on the left-side menu, select **Applicatio
 <br />
 
 Add the following parameters:
+
 - **Name**: `Keeweb (Password Manager)`
 - **Slug**: `keeweb`
 - **Group**: `Security`
@@ -613,8 +628,8 @@ Open your Keeweb's `docker-compose.yml` and modify your labels to include Authen
 services:
     keeweb:
         container_name: keeweb
-        image: ghcr.io/keeweb/keeweb:latest       # Github image
-      # image: keeweb/keeweb:latest               # Dockerhub image
+        image: ghcr.io/keeweb/keeweb:latest # Github image
+        # image: keeweb/keeweb:latest               # Dockerhub image
         restart: unless-stopped
         volumes:
             - ./keeweb:/config
@@ -623,29 +638,28 @@ services:
             - PGID=1000
             - TZ=Etc/UTC
         labels:
+            #   General
+            - traefik.enable=true
 
-          #   General
-          - traefik.enable=true
+            #   Router > http
+            - traefik.http.routers.keeweb-http.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+            - traefik.http.routers.keeweb-http.service=keeweb
+            - traefik.http.routers.keeweb-http.entrypoints=http
+            - traefik.http.routers.keeweb-http.middlewares=https-redirect@file
 
-          #   Router > http
-          - traefik.http.routers.keeweb-http.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-          - traefik.http.routers.keeweb-http.service=keeweb
-          - traefik.http.routers.keeweb-http.entrypoints=http
-          - traefik.http.routers.keeweb-http.middlewares=https-redirect@file
+            #   Router > https
+            - traefik.http.routers.keeweb-https.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+            - traefik.http.routers.keeweb-https.service=keeweb
+            - traefik.http.routers.keeweb-https.entrypoints=https
+            - traefik.http.routers.keeweb-https.middlewares=authentik@file
+            - traefik.http.routers.keeweb-https.tls=true
+            - traefik.http.routers.keeweb-https.tls.certresolver=cloudflare
+            - traefik.http.routers.keeweb-https.tls.domains[0].main=domain.lan
+            - traefik.http.routers.keeweb-https.tls.domains[0].sans=*.domain.lan
 
-          #   Router > https
-          - traefik.http.routers.keeweb-https.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-          - traefik.http.routers.keeweb-https.service=keeweb
-          - traefik.http.routers.keeweb-https.entrypoints=https
-          - traefik.http.routers.keeweb-https.middlewares=authentik@file
-          - traefik.http.routers.keeweb-https.tls=true
-          - traefik.http.routers.keeweb-https.tls.certresolver=cloudflare
-          - traefik.http.routers.keeweb-https.tls.domains[0].main=domain.lan
-          - traefik.http.routers.keeweb-https.tls.domains[0].sans=*.domain.lan
-
-          #   Load Balancer
-          - traefik.http.services.keeweb.loadbalancer.server.port=443
-          - traefik.http.services.keeweb.loadbalancer.server.scheme=https
+            #   Load Balancer
+            - traefik.http.services.keeweb.loadbalancer.server.port=443
+            - traefik.http.services.keeweb.loadbalancer.server.scheme=https
 ```
 
 <br />
@@ -657,19 +671,19 @@ If you opted to use the [dynamic file](#dynamicyml), open your Traefik's `dynami
 <br />
 
 ```yml
-        keeweb-https:
-            service: keeweb
-            rule: Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-            entryPoints:
-                - https
-            middlewares:
-                - authentik@file
-            tls:
-                certResolver: cloudflare
-                domains:
-                    - main: "domain.lan"
-                      sans:
-                          - "*.domain.lan"
+keeweb-https:
+    service: keeweb
+    rule: Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+    entryPoints:
+        - https
+    middlewares:
+        - authentik@file
+    tls:
+        certResolver: cloudflare
+        domains:
+            - main: 'domain.lan'
+              sans:
+                  - '*.domain.lan'
 ```
 
 <br />
@@ -683,32 +697,35 @@ After you've done everything above, give your **Traefik** and **Authentik** cont
 <br />
 
 ### Env & Volumes
+
 This section outlines that environment variables can be specified, and which volumes you can mount when the container is started.
 
 <br />
 
 #### Env Variables
+
 The following env variables can be modified before spinning up this container:
 
 <br />
 
-| Env Var | Default | Description |
-| --- | --- | --- |
-| `PUID`        | 1000      | <sub>User ID running the container</sub> |
-| `PGID`        | 1000      | <sub>Group ID running the container</sub> |
-| `TZ`          | Etc/UTC   | <sub>Timezone</sub> |
-| `PORT_HTTP`   | 80        | <sub>Defines the HTTP port to run on</sub> |
-| `PORT_HTTPS`  | 443       | <sub>Defines the HTTPS port to run on</sub> |
+| Env Var      | Default | Description                                 |
+| ------------ | ------- | ------------------------------------------- |
+| `PUID`       | 1000    | <sub>User ID running the container</sub>    |
+| `PGID`       | 1000    | <sub>Group ID running the container</sub>   |
+| `TZ`         | Etc/UTC | <sub>Timezone</sub>                         |
+| `PORT_HTTP`  | 80      | <sub>Defines the HTTP port to run on</sub>  |
+| `PORT_HTTPS` | 443     | <sub>Defines the HTTPS port to run on</sub> |
 
 <br />
 
 #### Volumes
+
 The following volumes can be mounted with this container:
 
 <br />
 
-| Volume | Description |
-| ---- | ---- |
+| Volume             | Description                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------- |
 | `./keeweb:/config` | <sub>Path which stores Keeweb, nginx configs, and optional SSL certificate/keys</sub> |
 
 <br />
@@ -716,12 +733,12 @@ The following volumes can be mounted with this container:
 By mounting the volume above, you should now have access to the following folders:
 <br />
 
-| Folder | Description |
-| ---- | ---- |
-| `📁 keys`   | <sub>Responsible for storing your ssl certificate `cert.crt` + key `cert.key`</sub> |
-| `📁 log`    | <sub>All nginx / container logs</sub> |
-| `📁 nginx`  | <sub>Contains `nginx.conf`, `resolver.conf`, `ssl.conf`, `site-confs`</sub> |
-| `📁 www`    | <sub>Folder which stores the Keeweb files, images, and plugins</sub> |
+| Folder     | Description                                                                         |
+| ---------- | ----------------------------------------------------------------------------------- |
+| `📁 keys`  | <sub>Responsible for storing your ssl certificate `cert.crt` + key `cert.key`</sub> |
+| `📁 log`   | <sub>All nginx / container logs</sub>                                               |
+| `📁 nginx` | <sub>Contains `nginx.conf`, `resolver.conf`, `ssl.conf`, `site-confs`</sub>         |
+| `📁 www`   | <sub>Folder which stores the Keeweb files, images, and plugins</sub>                |
 
 <br />
 
@@ -861,8 +878,8 @@ Once built, the output files will be generated in `tmp`:
 
 ## Donations
 
-KeeWeb is not free to develop. It takes time, requires paid code signing certificates and domains.  
-You can help the project or say "thank you" with this button:  
+KeeWeb is not free to develop. It takes time, requires paid code signing certificates and domains.
+You can help the project or say "thank you" with this button:
 [<img src="https://opencollective.com/keeweb/tiers/backer.svg?avatarHeight=42&width=880" alt="OpenCollective">](https://opencollective.com/keeweb#support)
 
 <br />
@@ -880,6 +897,7 @@ Please note: donation does not imply any type of service contract.
 <br />
 
 ## Contributors ✨
+
 We are always looking for contributors. If you feel that you can provide something useful to Keeweb or our other projects, then we'd love to review your suggestion. Before submitting your contribution, please review the following resources:
 
 - [Pull Request Procedure](.github/PULL_REQUEST_TEMPLATE.md)
@@ -888,11 +906,12 @@ We are always looking for contributors. If you feel that you can provide somethi
 <br />
 
 Want to help but can't write code?
+
 - Review [active questions by our community](https://github.com/keeweb/keeweb/labels/help%20wanted) and answer the ones you know.
 
 <br />
 
-![Alt](https://repobeats.axiom.co/api/embed/7dc2a7ce8b8a09bc63114defdc7ccb9d91bbd352.svg "Analytics image")
+![Alt](https://repobeats.axiom.co/api/embed/7dc2a7ce8b8a09bc63114defdc7ccb9d91bbd352.svg 'Analytics image')
 
 Want to help but can't write code?
 
@@ -904,7 +923,9 @@ Want to help but can't write code?
 <div align="center">
 
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
+
 [![Contributors][contribs-all-img]](#contributors-)
+
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
@@ -924,6 +945,7 @@ Want to help but can't write code?
 <!-- prettier-ignore-end -->
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
+<!-- markdownlint-disable MD033 -->
 <br />
 <br />
 
