@@ -36,3 +36,6 @@ trim_trailing_whitespace = false
 [{*.nsh,*.yml,*.yaml,*.json}]
 indent_style = space
 indent_size = 2
+
+[*.{json,jsonc}]
+indent_size = 2

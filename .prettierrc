@@ -4,5 +4,15 @@
     "printWidth": 100,
     "trailingComma": "none",
     "quoteProps": "preserve",
-    "endOfLine": "auto"
+    "endOfLine": "auto",
+    "overrides": [
+        {
+            "files": [
+                "*.json"
+            ],
+            "options": {
+                "tabWidth": 2
+            }
+        }
+    ]
 }
