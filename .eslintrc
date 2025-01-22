@@ -58,7 +58,7 @@
             "impliedStrict": true
         }
     },
-    "parser": "babel-eslint",
+    "parser": "@babel/eslint-parser",
     "globals": {
         "_": true,
         "$": true

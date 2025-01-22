@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@babel/core": "^7.14.0",
+    "@babel/eslint-parser": "^7.26.5",
     "@babel/plugin-external-helpers": "^7.12.13",
     "@babel/plugin-proposal-class-properties": "^7.13.0",
     "@babel/plugin-proposal-optional-chaining": "^7.13.12",
@@ -22,7 +23,6 @@
     "argon2-browser": "1.15.4",
     "autoprefixer": "^10.2.5",
     "babel-cli": "^6.26.0",
-    "babel-eslint": "^10.1.0",
     "babel-loader": "8.2.2",
     "baron": "3.0.3",
     "base64-inline-loader": "^1.1.1",
@@ -142,5 +142,6 @@
     "last 1 Opera version",
     "last 1 ChromeAndroid version",
     "Electron > 6.0.1"
-  ]
+  ],
+  "packageManager": "pnpm@9.15.4+sha512.b2dc20e2fc72b3e18848459b37359a32064663e5627a51e4c74b2c29dd8e8e0491483c3abb40789cfd578bf362fb6ba8261b05f0387d76792ed6e23ea3b1b6a0"
 }
