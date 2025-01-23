@@ -1,31 +1,18 @@
-import prettier from 'eslint-plugin-prettier';
-import _import from 'eslint-plugin-import';
-//import babel from "eslint-plugin-babel";
-import { fixupPluginRules } from '@eslint/compat';
-import globals from 'globals';
-//import babelParser from "@babel/eslint-parser";
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import js from '@eslint/js';
-import { FlatCompat } from '@eslint/eslintrc';
+import globals from "globals";
+import pluginJs from "@eslint/js";
+import tseslint from "typescript-eslint";
+import babelParser from "@babel/eslint-parser";
+import eslintConfigPrettier from 'eslint-config-prettier';
+import importPlugin from 'eslint-plugin-import';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const compat = new FlatCompat({
-    baseDirectory: __dirname,
-    recommendedConfig: js.configs.recommended,
-    allConfig: js.configs.all
-});
-
+/** @type {import('eslint').Linter.Config[]} */
 export default [
-    ...compat.extends('standard', 'eslint:recommended', 'plugin:prettier/recommended'),
+    { files: ["**/*.{js,mjs,cjs,ts}"] },
     {
-        //plugins: {
-        //    prettier,
-        //    import: fixupPluginRules(_import),
-        //    // babel,
-        //},
-
+        ignores: ["tmp/", "dist/", "node_modules/", "build/"]
+    },
+    { languageOptions: { globals: globals.browser } },
+    {
         languageOptions: {
             globals: {
                 ...globals.browser,
@@ -33,7 +20,7 @@ export default [
                 $: true
             },
 
-            //parser: babelParser,
+            parser: babelParser,
             ecmaVersion: 2015,
             sourceType: 'module',
 
@@ -104,5 +91,9 @@ export default [
             //"babel/no-unused-expressions": "error",
             'node/no-callback-literal': 'off'
         }
-    }
+    },
+  pluginJs.configs.recommended,
+    ...tseslint.configs.recommended,
+    importPlugin.flatConfigs.recommended,
+    eslintConfigPrettier
 ];
