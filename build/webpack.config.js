@@ -1,19 +1,33 @@
+//@ts-check
+
 const path = require('path');
 const fs = require('fs');
 
 const webpack = require('webpack');
+/** @typedef {import('webpack').Configuration} WebpackConfig **/
 
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
+
+// @ts-ignore
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const CssMinimizerPlugin = require('css-minimizer-webpack-plugin'); // Updated plugin
+
+// @ts-ignore
+const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 
 const rootDir = path.join(__dirname, '..');
 
+// @ts-ignore
 const pkg = require('../package.json');
 
 process.noDeprecation = true; // for css loaders
 
+/**
+ * Generates a webpack configuration object.
+ *
+ * @param {WebpackConfig} options - Configuration options.
+ * @returns {WebpackConfig} The webpack configuration object.
+ */
 function config(options) {
     const mode = options.mode || 'production';
     const devMode = mode === 'development';
@@ -186,8 +200,10 @@ function config(options) {
             minimize: !devMode,
             minimizer: [
                 new TerserPlugin({
+                    // @ts-ignore
                     extractComments: 'never-extract-comments',
                     terserOptions: {
+                        // @ts-ignore
                         ecma: 6
                     }
                 }),
@@ -208,13 +224,13 @@ function config(options) {
         plugins: [
             new webpack.BannerPlugin(
                 'keeweb v' +
-                    pkg.version +
-                    ', (c) ' +
-                    year +
-                    ' ' +
-                    pkg.author.name +
-                    ', opensource.org/licenses/' +
-                    pkg.license
+                pkg.version +
+                ', (c) ' +
+                year +
+                ' ' +
+                pkg.author.name +
+                ', opensource.org/licenses/' +
+                pkg.license
             ),
             new webpack.ProvidePlugin({
                 $: 'jquery',
