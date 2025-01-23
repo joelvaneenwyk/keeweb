@@ -9,7 +9,7 @@ const webpackConfig = require('./build/webpack.config');
 const webpackConfigTest = require('./test/test.webpack.config');
 const pkg = require('./package.json');
 
-debug.enable('electron-notarize');
+debug.enable('@electron/notarize');
 
 module.exports = function (grunt) {
     require('time-grunt')(grunt);
