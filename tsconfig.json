@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "target": "es5",
+    "lib": [
+      "esnext",
+      "dom",
+      "ScriptHost"
+    ],
+    "module": "commonjs",
+    "allowJs": true,
+    "noEmit": true,
+    "strict": true,
+    "allowSyntheticDefaultImports": true,
+    "allowUmdGlobalAccess": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": false,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noEmitHelpers": true,
+    "useUnknownInCatchVariables": false,
+    "skipLibCheck": true,
+    "declaration": false,
+    "noEmitOnError": true,
+    "moduleResolution": "nodenext",
+    "resolveJsonModule": true,
+    "resolvePackageJsonImports": true,
+    "typeRoots": [
+      "node_modules",
+      "node_modules/@types"
+    ],
+    "esModuleInterop": true,
+    "jsx": "react",
+    "baseUrl": ".",
+    "outDir": "./build/out/main",
+    "sourceMap": true
+  },
+  "include": ["./src/**/*.*"]
+}
