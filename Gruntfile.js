@@ -50,6 +50,10 @@ module.exports = function (grunt) {
         sha,
         appleTeamId: '3LE7JZ657W'
     };
+    const webpackOptionsDev = {
+        mode: 'development',
+        sha: 'dev'
+    }
 
     const windowsAppVersionString = {
         CompanyName: 'KeeWeb',
@@ -355,8 +359,7 @@ module.exports = function (grunt) {
             options: {
                 webpack: webpackConfig.config({
                     ...webpackOptions,
-                    mode: 'development',
-                    sha: 'dev'
+                    ...webpackOptionsDev
                 }),
                 publicPath: '/',
                 contentBase: [
@@ -365,10 +368,10 @@ module.exports = function (grunt) {
                 ],
                 progress: false
             },
-            js: {
-                keepalive: true,
-                port: 8085
-            }
+            //js: {
+            //    keepalive: true,
+            //    port: 8085
+            //}
         },
         electron: {
             options: {
