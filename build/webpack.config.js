@@ -5,7 +5,7 @@ const webpack = require('webpack');
 
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin');
+const CssMinimizerPlugin = require('css-minimizer-webpack-plugin'); // Updated plugin
 const TerserPlugin = require('terser-webpack-plugin');
 
 const rootDir = path.join(__dirname, '..');
@@ -75,7 +75,8 @@ function config(options) {
                 fs: false,
                 setImmediate: false,
                 path: false,
-                moment: false
+                moment: false,
+                events: require.resolve("events/")
             }
         },
         resolveLoader: {
@@ -190,8 +191,8 @@ function config(options) {
                         ecma: 6
                     }
                 }),
-                new OptimizeCSSAssetsPlugin({
-                    cssProcessorPluginOptions: {
+                new CssMinimizerPlugin({ // Updated plugin
+                    minimizerOptions: {
                         preset: ['default', { discardComments: { removeAll: true } }]
                     }
                 }),
