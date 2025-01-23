@@ -166,17 +166,17 @@ For users wishing to use `docker compose`, create a new `docker-compose.yml` wit
 
 ```yml
 services:
-    keeweb:
-        container_name: keeweb
-        image: ghcr.io/keeweb/keeweb:latest # Github image
-        # image: keeweb/keeweb:latest               # Dockerhub image
-        restart: unless-stopped
-        volumes:
-            - ./keeweb:/config
-        environment:
-            - PUID=1000
-            - PGID=1000
-            - TZ=Etc/UTC
+  keeweb:
+    container_name: keeweb
+    image: ghcr.io/keeweb/keeweb:latest # Github image
+    # image: keeweb/keeweb:latest               # Dockerhub image
+    restart: unless-stopped
+    volumes:
+      - ./keeweb:/config
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
 ```
 
 <br />
@@ -220,39 +220,39 @@ To add Keeweb to Traefik, you will need to open your `docker-compose.yml` and ap
 
 ```yml
 services:
-    keeweb:
-        container_name: keeweb
-        image: ghcr.io/keeweb/keeweb:latest # Github image
-        # image: keeweb/keeweb:latest               # Dockerhub image
-        restart: unless-stopped
-        volumes:
-            - ./keeweb:/config
-        environment:
-            - PUID=1000
-            - PGID=1000
-            - TZ=Etc/UTC
-        labels:
-            #   General
-            - traefik.enable=true
+  keeweb:
+    container_name: keeweb
+    image: ghcr.io/keeweb/keeweb:latest # Github image
+    # image: keeweb/keeweb:latest               # Dockerhub image
+    restart: unless-stopped
+    volumes:
+      - ./keeweb:/config
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    labels:
+      #   General
+      - traefik.enable=true
 
-            #   Router > http
-            - traefik.http.routers.keeweb-http.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-            - traefik.http.routers.keeweb-http.service=keeweb
-            - traefik.http.routers.keeweb-http.entrypoints=http
-            - traefik.http.routers.keeweb-http.middlewares=https-redirect@file
+      #   Router > http
+      - traefik.http.routers.keeweb-http.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+      - traefik.http.routers.keeweb-http.service=keeweb
+      - traefik.http.routers.keeweb-http.entrypoints=http
+      - traefik.http.routers.keeweb-http.middlewares=https-redirect@file
 
-            #   Router > https
-            - traefik.http.routers.keeweb-https.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-            - traefik.http.routers.keeweb-https.service=keeweb
-            - traefik.http.routers.keeweb-https.entrypoints=https
-            - traefik.http.routers.keeweb-https.tls=true
-            - traefik.http.routers.keeweb-https.tls.certresolver=cloudflare
-            - traefik.http.routers.keeweb-https.tls.domains[0].main=domain.lan
-            - traefik.http.routers.keeweb-https.tls.domains[0].sans=*.domain.lan
+      #   Router > https
+      - traefik.http.routers.keeweb-https.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+      - traefik.http.routers.keeweb-https.service=keeweb
+      - traefik.http.routers.keeweb-https.entrypoints=https
+      - traefik.http.routers.keeweb-https.tls=true
+      - traefik.http.routers.keeweb-https.tls.certresolver=cloudflare
+      - traefik.http.routers.keeweb-https.tls.domains[0].main=domain.lan
+      - traefik.http.routers.keeweb-https.tls.domains[0].sans=*.domain.lan
 
-            #   Load Balancer
-            - traefik.http.services.keeweb.loadbalancer.server.port=443
-            - traefik.http.services.keeweb.loadbalancer.server.scheme=https
+      #   Load Balancer
+      - traefik.http.services.keeweb.loadbalancer.server.port=443
+      - traefik.http.services.keeweb.loadbalancer.server.scheme=https
 ```
 
 <br />
@@ -268,38 +268,38 @@ If you decide to not use **[labels](#labels)** and want to use a dynamic file, y
 
 ```yml
 http:
-    middlewares:
-        https-redirect:
-            redirectScheme:
-                scheme: 'https'
-                permanent: true
+  middlewares:
+    https-redirect:
+      redirectScheme:
+        scheme: "https"
+        permanent: true
 
-    routers:
-        keeweb-http:
-            service: keeweb
-            rule: Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-            entryPoints:
-                - http
-            middlewares:
-                - https-redirect@file
+  routers:
+    keeweb-http:
+      service: keeweb
+      rule: Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+      entryPoints:
+        - http
+      middlewares:
+        - https-redirect@file
 
-        keeweb-https:
-            service: keeweb
-            rule: Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-            entryPoints:
-                - https
-            tls:
-                certResolver: cloudflare
-                domains:
-                    - main: 'domain.lan'
-                      sans:
-                          - '*.domain.lan'
+    keeweb-https:
+      service: keeweb
+      rule: Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+      entryPoints:
+        - https
+      tls:
+        certResolver: cloudflare
+        domains:
+          - main: "domain.lan"
+            sans:
+              - "*.domain.lan"
 
-    services:
-        keeweb:
-            loadBalancer:
-                servers:
-                    - url: 'https://keeweb:443'
+  services:
+    keeweb:
+      loadBalancer:
+        servers:
+          - url: "https://keeweb:443"
 ```
 
 <br />
@@ -325,14 +325,14 @@ Ensure you add the following new section to your `static.yml`:
 
 ```yml
 providers:
-    docker:
-        endpoint: 'unix:///var/run/docker.sock'
-        exposedByDefault: false
-        network: traefik
-        watch: true
-    file:
-        filename: '/etc/traefik/dynamic.yml'
-        watch: true
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false
+    network: traefik
+    watch: true
+  file:
+    filename: "/etc/traefik/dynamic.yml"
+    watch: true
 ```
 
 <br />
@@ -345,14 +345,14 @@ After you add the above, open your Traefik's `docker-compose.yml` file and mount
 
 ```yml
 traefik:
-    container_name: traefik
-    image: traefik:latest
-    restart: unless-stopped
-    volumes:
-        - /var/run/docker.sock:/var/run/docker.sock:ro
-        - /etc/localtime:/etc/localtime:ro
-        - ./config/traefik.yml:/etc/traefik/traefik.yml:ro
-        - ./config/dynamic.yml:/etc/traefik/dynamic.yml:ro
+  container_name: traefik
+  image: traefik:latest
+  restart: unless-stopped
+  volumes:
+    - /var/run/docker.sock:/var/run/docker.sock:ro
+    - /etc/localtime:/etc/localtime:ro
+    - ./config/traefik.yml:/etc/traefik/traefik.yml:ro
+    - ./config/dynamic.yml:/etc/traefik/dynamic.yml:ro
 ```
 
 <br />
@@ -386,19 +386,19 @@ Open your Traefik `static.yml` file. We need to define the `certResolver` that w
 
 ```yml
 certificatesResolvers:
-    cloudflare:
-        acme:
-            email: youremail@address.com
-            storage: /cloudflare/acme.json
-            keyType: EC256
-            preferredChain: 'ISRG Root X1'
-            dnsChallenge:
-                provider: cloudflare
-                delayBeforeCheck: 15
-                resolvers:
-                    - '1.1.1.1:53'
-                    - '1.0.0.1:53'
-                disablePropagationCheck: true
+  cloudflare:
+    acme:
+      email: youremail@address.com
+      storage: /cloudflare/acme.json
+      keyType: EC256
+      preferredChain: "ISRG Root X1"
+      dnsChallenge:
+        provider: cloudflare
+        delayBeforeCheck: 15
+        resolvers:
+          - "1.1.1.1:53"
+          - "1.0.0.1:53"
+        disablePropagationCheck: true
 ```
 
 <br />
@@ -435,25 +435,25 @@ Finally, inside the Traefik `static.yml`, we need to make sure we have our `entr
 
 ```yml
 entryPoints:
+  http:
+    address: :80
     http:
-        address: :80
-        http:
-            redirections:
-                entryPoint:
-                    to: https
-                    scheme: https
+      redirections:
+        entryPoint:
+          to: https
+          scheme: https
 
-    https:
-        address: :443
-        http3: {}
-        http:
-            tls:
-                options: default
-                certResolver: cloudflare
-                domains:
-                    - main: domain.lan
-                      sans:
-                          - '*.domain.lan'
+  https:
+    address: :443
+    http3: {}
+    http:
+      tls:
+        options: default
+        certResolver: cloudflare
+        domains:
+          - main: domain.lan
+            sans:
+              - "*.domain.lan"
 ```
 
 <br />
@@ -470,50 +470,50 @@ In the example below, we will add `forwardedHeaders` -> `trustedIPs` and add all
 
 ```yml
 http:
-    address: :80
-    forwardedHeaders:
-        trustedIPs: &trustedIps
-            - 103.21.244.0/22
-            - 103.22.200.0/22
-            - 103.31.4.0/22
-            - 104.16.0.0/13
-            - 104.24.0.0/14
-            - 108.162.192.0/18
-            - 131.0.72.0/22
-            - 141.101.64.0/18
-            - 162.158.0.0/15
-            - 172.64.0.0/13
-            - 173.245.48.0/20
-            - 188.114.96.0/20
-            - 190.93.240.0/20
-            - 197.234.240.0/22
-            - 198.41.128.0/17
-            - 2400:cb00::/32
-            - 2606:4700::/32
-            - 2803:f800::/32
-            - 2405:b500::/32
-            - 2405:8100::/32
-            - 2a06:98c0::/29
-            - 2c0f:f248::/32
-    http:
-        redirections:
-            entryPoint:
-                to: https
-                scheme: https
+  address: :80
+  forwardedHeaders:
+    trustedIPs: &trustedIps
+      - 103.21.244.0/22
+      - 103.22.200.0/22
+      - 103.31.4.0/22
+      - 104.16.0.0/13
+      - 104.24.0.0/14
+      - 108.162.192.0/18
+      - 131.0.72.0/22
+      - 141.101.64.0/18
+      - 162.158.0.0/15
+      - 172.64.0.0/13
+      - 173.245.48.0/20
+      - 188.114.96.0/20
+      - 190.93.240.0/20
+      - 197.234.240.0/22
+      - 198.41.128.0/17
+      - 2400:cb00::/32
+      - 2606:4700::/32
+      - 2803:f800::/32
+      - 2405:b500::/32
+      - 2405:8100::/32
+      - 2a06:98c0::/29
+      - 2c0f:f248::/32
+  http:
+    redirections:
+      entryPoint:
+        to: https
+        scheme: https
 
 https:
-    address: :443
-    http3: {}
-    forwardedHeaders:
-        trustedIPs: *trustedIps
-    http:
-        tls:
-            options: default
-            certResolver: cloudflare
-            domains:
-                - main: domain.lan
-                  sans:
-                      - '*.domain.lan'
+  address: :443
+  http3: {}
+  forwardedHeaders:
+    trustedIPs: *trustedIps
+  http:
+    tls:
+      options: default
+      certResolver: cloudflare
+      domains:
+        - main: domain.lan
+          sans:
+            - "*.domain.lan"
 ```
 
 <br />
@@ -626,40 +626,40 @@ Open your Keeweb's `docker-compose.yml` and modify your labels to include Authen
 
 ```yml
 services:
-    keeweb:
-        container_name: keeweb
-        image: ghcr.io/keeweb/keeweb:latest # Github image
-        # image: keeweb/keeweb:latest               # Dockerhub image
-        restart: unless-stopped
-        volumes:
-            - ./keeweb:/config
-        environment:
-            - PUID=1000
-            - PGID=1000
-            - TZ=Etc/UTC
-        labels:
-            #   General
-            - traefik.enable=true
+  keeweb:
+    container_name: keeweb
+    image: ghcr.io/keeweb/keeweb:latest # Github image
+    # image: keeweb/keeweb:latest               # Dockerhub image
+    restart: unless-stopped
+    volumes:
+      - ./keeweb:/config
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    labels:
+      #   General
+      - traefik.enable=true
 
-            #   Router > http
-            - traefik.http.routers.keeweb-http.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-            - traefik.http.routers.keeweb-http.service=keeweb
-            - traefik.http.routers.keeweb-http.entrypoints=http
-            - traefik.http.routers.keeweb-http.middlewares=https-redirect@file
+      #   Router > http
+      - traefik.http.routers.keeweb-http.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+      - traefik.http.routers.keeweb-http.service=keeweb
+      - traefik.http.routers.keeweb-http.entrypoints=http
+      - traefik.http.routers.keeweb-http.middlewares=https-redirect@file
 
-            #   Router > https
-            - traefik.http.routers.keeweb-https.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-            - traefik.http.routers.keeweb-https.service=keeweb
-            - traefik.http.routers.keeweb-https.entrypoints=https
-            - traefik.http.routers.keeweb-https.middlewares=authentik@file
-            - traefik.http.routers.keeweb-https.tls=true
-            - traefik.http.routers.keeweb-https.tls.certresolver=cloudflare
-            - traefik.http.routers.keeweb-https.tls.domains[0].main=domain.lan
-            - traefik.http.routers.keeweb-https.tls.domains[0].sans=*.domain.lan
+      #   Router > https
+      - traefik.http.routers.keeweb-https.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+      - traefik.http.routers.keeweb-https.service=keeweb
+      - traefik.http.routers.keeweb-https.entrypoints=https
+      - traefik.http.routers.keeweb-https.middlewares=authentik@file
+      - traefik.http.routers.keeweb-https.tls=true
+      - traefik.http.routers.keeweb-https.tls.certresolver=cloudflare
+      - traefik.http.routers.keeweb-https.tls.domains[0].main=domain.lan
+      - traefik.http.routers.keeweb-https.tls.domains[0].sans=*.domain.lan
 
-            #   Load Balancer
-            - traefik.http.services.keeweb.loadbalancer.server.port=443
-            - traefik.http.services.keeweb.loadbalancer.server.scheme=https
+      #   Load Balancer
+      - traefik.http.services.keeweb.loadbalancer.server.port=443
+      - traefik.http.services.keeweb.loadbalancer.server.scheme=https
 ```
 
 <br />
@@ -672,18 +672,18 @@ If you opted to use the [dynamic file](#dynamicyml), open your Traefik's `dynami
 
 ```yml
 keeweb-https:
-    service: keeweb
-    rule: Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
-    entryPoints:
-        - https
-    middlewares:
-        - authentik@file
-    tls:
-        certResolver: cloudflare
-        domains:
-            - main: 'domain.lan'
-              sans:
-                  - '*.domain.lan'
+  service: keeweb
+  rule: Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+  entryPoints:
+    - https
+  middlewares:
+    - authentik@file
+  tls:
+    certResolver: cloudflare
+    domains:
+      - main: "domain.lan"
+        sans:
+          - "*.domain.lan"
 ```
 
 <br />
@@ -911,7 +911,7 @@ Want to help but can't write code?
 
 <br />
 
-![Alt](https://repobeats.axiom.co/api/embed/7dc2a7ce8b8a09bc63114defdc7ccb9d91bbd352.svg 'Analytics image')
+![Alt](https://repobeats.axiom.co/api/embed/7dc2a7ce8b8a09bc63114defdc7ccb9d91bbd352.svg "Analytics image")
 
 Want to help but can't write code?
 
