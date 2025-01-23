@@ -9,7 +9,7 @@ import importPlugin from 'eslint-plugin-import';
 export default [
     { files: ["**/*.{js,mjs,cjs,ts}"] },
     {
-        ignores: ["tmp/", "dist/", "node_modules/", "build/"]
+        ignores: ["tmp/", "dist/", "node_modules/", "build/", "**/*.min.{js,cjs,mjs,ts}"]
     },
     { languageOptions: { globals: globals.browser } },
     {
@@ -92,7 +92,7 @@ export default [
             'node/no-callback-literal': 'off'
         }
     },
-  pluginJs.configs.recommended,
+    pluginJs.configs.recommended,
     ...tseslint.configs.recommended,
     importPlugin.flatConfigs.recommended,
     eslintConfigPrettier
