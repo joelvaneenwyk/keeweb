@@ -1,0 +1,14 @@
+# https://taskfile.dev
+
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task: run
+
+  run:
+    cmds:
+      - cmd: pnpm install
+      - cmd: pnpm build
+      - cmd: pnpm dev
