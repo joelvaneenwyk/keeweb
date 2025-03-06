@@ -1,0 +1,35 @@
+services:
+  keeweb:
+    container_name: keeweb
+    image: ghcr.io/keeweb/keeweb:latest # Github image
+    # image: keeweb/keeweb:latest               # Dockerhub image
+    restart: unless-stopped
+    volumes:
+      - ./keeweb:/config
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    labels:
+      #   General
+      - traefik.enable=true
+
+      #   Router > http
+      - traefik.http.routers.keeweb-http.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+      - traefik.http.routers.keeweb-http.service=keeweb
+      - traefik.http.routers.keeweb-http.entrypoints=http
+      - traefik.http.routers.keeweb-http.middlewares=https-redirect@file
+
+      #   Router > https
+      - traefik.http.routers.keeweb-https.rule=Host(`keeweb.localhost`) || Host(`keeweb.domain.lan`)
+      - traefik.http.routers.keeweb-https.service=keeweb
+      - traefik.http.routers.keeweb-https.entrypoints=https
+      - traefik.http.routers.keeweb-https.middlewares=authentik@file
+      - traefik.http.routers.keeweb-https.tls=true
+      - traefik.http.routers.keeweb-https.tls.certresolver=cloudflare
+      - traefik.http.routers.keeweb-https.tls.domains[0].main=domain.lan
+      - traefik.http.routers.keeweb-https.tls.domains[0].sans=*.domain.lan
+
+      #   Load Balancer
+      - traefik.http.services.keeweb.loadbalancer.server.port=443
+      - traefik.http.services.keeweb.loadbalancer.server.scheme=https
