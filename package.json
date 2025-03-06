@@ -46,7 +46,7 @@
     "last 1 ChromeAndroid version",
     "Electron > 6.0.1"
   ],
-  "packageManager": "pnpm@9.15.4+sha512.b2dc20e2fc72b3e18848459b37359a32064663e5627a51e4c74b2c29dd8e8e0491483c3abb40789cfd578bf362fb6ba8261b05f0387d76792ed6e23ea3b1b6a0",
+  "packageManager": "pnpm@10.5.2+sha512.da9dc28cd3ff40d0592188235ab25d3202add8a207afbedc682220e4a0029ffbff4562102b9e6e46b4e3f9e8bd53e6d05de48544b0c57d4b0179e22c76d1199b",
   "optionalDependencies": {
     "grunt-appdmg": "github:joelvaneenwyk/grunt-appdmg",
     "keytar": "^7.7.0"
@@ -55,9 +55,9 @@
     "@babel/eslint-plugin": "^7.25.9",
     "@eslint/js": "^9.18.0",
     "eslint": "^9.18.0",
+    "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-promise": "^7.2.1",
-    "eslint-config-prettier": "^10.0.1",
     "globals": "^15.14.0",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.21.0"
@@ -155,5 +155,16 @@
     "webpack": "^5.36.2",
     "webpack-bundle-analyzer": "^4.4.1",
     "webpack-dev-server": "^5.2.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@fortawesome/fontawesome-free",
+      "@parcel/watcher",
+      "aws-sdk",
+      "electron",
+      "iltorb",
+      "keytar",
+      "puppeteer"
+    ]
   }
 }
