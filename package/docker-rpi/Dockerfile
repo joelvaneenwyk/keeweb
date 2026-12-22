@@ -13,8 +13,8 @@
 # Or, to generate self-signed cert, run:
 # docker run --name keeweb -d -p 443:443 -p 80:80 -e 'DH_SIZE=512' antelle/keeweb
 
-FROM armhf/alpine:latest
-MAINTAINER Antelle "antelle.net@gmail.com"
+FROM alpine:latest
+LABEL maintainer="Antelle <antelle.net@gmail.com>"
 
 # install nginx
 RUN apk add --no-cache bash nginx && \

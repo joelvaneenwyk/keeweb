@@ -1,0 +1,15 @@
+services:
+    keeweb-service:
+        container_name: keeweb-service
+        build:
+            context: package/docker-rpi/
+            dockerfile: Dockerfile
+        #  image: ghcr.io/keeweb/keeweb:latest       # Github image
+        # image: keeweb/keeweb:latest               # Dockerhub image
+        restart: unless-stopped
+        volumes:
+            - ./keeweb:/config
+        environment:
+            - PUID=1000
+            - PGID=1000
+            - TZ=Etc/UTC
