@@ -26,7 +26,6 @@ $RECYCLE.BIN/
 *.msm
 *.msp
 
-
 # #
 #    Windows shortcuts
 # #
@@ -89,3 +88,4 @@ keys
 
 node_modules/
 
+/keeweb/

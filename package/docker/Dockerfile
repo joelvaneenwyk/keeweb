@@ -10,7 +10,7 @@
 #                   https://hub.docker.com/repository/docker/keeweb/alpine-base
 # #
 
-FROM ghcr.io/keeweb/alpine-base:3.20-amd64
+FROM ghcr.io/keeweb/alpine-base:3.20
 
 # #
 #   Set Args
